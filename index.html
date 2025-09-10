@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SAP Signavio Quiz – Free Sample (6 Questions)</title>
+<meta name="description" content="Try 6 free questions from the 170-question SAP Signavio exam prep quiz.">
+<style>
+  :root { --bg:#0b1020; --card:#121a38; --ink:#eef2ff; --muted:#aab6ff; --accent:#7aa2ff; --ok:#2dd36f; --bad:#ff4d4f; }
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif;}
+  header{position:sticky;top:0;background:linear-gradient(180deg,rgba(11,16,32,.95),rgba(11,16,32,.7));backdrop-filter: blur(6px);padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.08);z-index:10;}
+  h1{font-size:18px;margin:0 0 4px 0;}
+  #meta{display:flex;gap:14px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+  .pill{padding:4px 8px;border:1px solid rgba(255,255,255,.12);border-radius:999px;}
+  main{max-width:900px;margin:24px auto;padding:0 16px;}
+  .card{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:18px 18px;margin-bottom:16px;box-shadow:0 4px 20px rgba(0,0,0,.25)}
+  .qhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .qtext{font-weight:600;margin:0 0 12px 0;font-size:16px}
+  .opts{display:grid;gap:10px}
+  label.opt{display:flex;gap:10px;align-items:flex-start;background:#0f1630;border:1px solid rgba(255,255,255,.08);padding:10px 12px;border-radius:12px;cursor:pointer}
+  input[type=checkbox],input[type=radio]{transform:scale(1.25);margin-top:3px}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+  button{background:var(--accent);color:#001;border:none;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer}
+  button[disabled]{opacity:.45;cursor:not-allowed}
+  .ghost{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.22)}
+  .progress{height:10px;background:#0f1630;border-radius:999px;overflow:hidden;margin:8px 0 0 0;border:1px solid rgba(255,255,255,.08)}
+  .bar{height:100%;background:linear-gradient(90deg,var(--accent),#9fe3ff)}
+  .small{font-size:12px;color:var(--muted)}
+  .hidden{display:none}
+  .ok{border-color:rgba(45,211,111,.6)!important;background:rgba(45,211,111,.08)!important}
+  .bad{border-color:rgba(255,77,79,.6)!important;background:rgba(255,77,79,.08)!important}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .review-item{padding:10px;border:1px solid rgba(255,255,255,.08);border-radius:12px}
+  .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .cta{display:inline-flex;gap:10px;align-items:center;text-decoration:none;background:#ffd369;color:#111;padding:10px 14px;border-radius:12px;font-weight:800}
+  .banner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header>
+  <div class="banner">
+    <div>
+      <h1>🎯 SAP Signavio – Free Sample Quiz (6 Questions)</h1>
+      <div id="meta">
+        <div class="pill">Sample Only</div>
+        <div class="pill">Time left: <span id="timer">08:00</span></div>
+        <div class="pill">Progress: <span id="ptext">0%</span></div>
+      </div>
+      <div class="progress"><div id="pbar" class="bar" style="width:0%"></div></div>
+    </div>
+    <a id="buyTop" class="cta" href="#" target="_blank" rel="noopener">Get the Full 170-Question Quiz →</a>
+  </div>
+</header>
+<main>
+
+  <div class="card" id="screen-setup">
+    <h2 style="margin:0 0 8px 0">Try it now</h2>
+    <p class="small">Quick preview: 6 representative questions. Shuffle is on.</p>
+    <div class="nav" style="margin-top:12px">
+      <span class="small">When you finish, you’ll see your score and a link to the full version.</span>
+      <button id="start">Start sample</button>
+    </div>
+  </div>
+
+  <div class="card hidden" id="screen-quiz">
+    <div class="qhead">
+      <div><div class="small">Question <span id="idx">1</span> / <span id="qcount">6</span></div>
+      <p class="qtext" id="qtext"></p></div>
+      <div class="small" id="multiHint"></div>
+    </div>
+    <div id="opts" class="opts"></div>
+    <div class="nav">
+      <div class="row">
+        <button id="prev" class="ghost">← Previous</button>
+        <button id="skip" class="ghost">Skip</button>
+      </div>
+      <div class="row">
+        <button id="check" class="ghost">Check</button>
+        <button id="next">Next →</button>
+        <button id="finish">Finish & Score</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card hidden" id="screen-finish">
+    <h2 style="margin-top:0">✅ Results</h2>
+    <p>You answered <b id="correctN">0</b> out of <b id="totalN">0</b> correctly (<b id="pct">0%</b>).</p>
+    <p class="small">Correct options show ✓. Want hundreds more?</p>
+    <div class="row" style="margin:8px 0 12px 0">
+      <a id="buyBottom" class="cta" href="#" target="_blank" rel="noopener">Unlock the Complete 170-Question Quiz</a>
+      <button id="restart">Try again</button>
+    </div>
+    <div id="review" class="grid-2"></div>
+  </div>
+</main>
+
+<script>
+// Replace with your real checkout URL (Gumroad/Payhip)
+const FULL_LINK = "https://shaiwave61.gumroad.com/l/glzwrz";
+document.getElementById('buyTop').href = FULL_LINK;
+document.getElementById('buyBottom').href = FULL_LINK;
+
+// 6 representative questions
+const BASE = [
+  {
+    q: "1. What does Customer Experience mean?",
+    opts: [
+      "Impact after launching a new product",
+      "Result of a marketing concept to improve the promotion of products and brands",
+      "Result of the customer's exposure or interaction with employees, processes, technologies, products, services, and other outputs of a company"
+    ],
+    ans: [2]
+  },
+  {
+    q: "2. Which methods can be used to measure your customer’s experience? (Select all that apply)",
+    opts: [
+      "Determine customer churn rate",
+      "Feedback survey",
+      "Send them a goody bag",
+      "Analyze response time of customer service tickets"
+    ],
+    ans: [0,1,3]
+  },
+  {
+    q: "4. Which two ways of creating Customer Journeys are possible in SAP Signavio Process Manager? (Select 2)",
+    opts: [
+      "Auto-create a customer journey map by selecting tasks with customer involvement in a business process model",
+      "Using the SAP Signavio Journey Modeler to create a table-based customer journey",
+      "Modeling a customer journey in the graphical editor with a provided notation called ‘Customer Journey Map’",
+      "Importing from SAP ERP automatically"
+    ],
+    ans: [1,2]
+  },
+  {
+    q: "10. How does the splitting Inclusive Gateway (OR) work? (Select 2)",
+    opts: [
+      "It triggers only one of all outgoing sequence flows, if all conditions apply",
+      "It triggers all outgoing sequence flows, if only one condition applies.",
+      "It triggers a few of all possible outgoing sequence flows, if several conditions apply.",
+      "It triggers one outgoing sequence flow, if a condition applies"
+    ],
+    ans: [2,3]
+  },
+  {
+    q: "31. What can create a deadlock in a process modeled?",
+    opts: [
+      "A merging exclusive gateway receives multiple tokens.",
+      "A loop has been modeled.",
+      "A parallel merging gateway expects more tokens than existing.",
+      "One of many tokens receives the end event."
+    ],
+    ans: [2]
+  },
+  {
+    q: "69. Which BPMN element indicates a decision point in a process?",
+    opts: [
+      "Task",
+      "Event",
+      "Gateway",
+      "Pool"
+    ],
+    ans: [2]
+  }
+];
+
+let QUESTIONS = BASE.slice();
+(function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}})(QUESTIONS);
+
+let idx = 0;
+let answers = Array(QUESTIONS.length).fill(null);
+let checked = Array(QUESTIONS.length).fill(false);
+let timerId=null; let endTs=null;
+
+const timerEl = document.getElementById('timer');
+const pbar = document.getElementById('pbar');
+const ptext = document.getElementById('ptext');
+
+function startTimer(minutes){
+  if(timerId) clearInterval(timerId);
+  endTs = Date.now()+minutes*60*1000;
+  timerId = setInterval(()=>{
+    const rem = Math.max(0,endTs-Date.now());
+    const s = Math.floor(rem/1000);
+    const mm = String(Math.floor(s/60)).padStart(2,'0');
+    const ss = String(s%60).toString().padStart(2,'0');
+    timerEl.textContent = mm+':'+ss;
+    if(rem<=0){ clearInterval(timerId); finish(); }
+  }, 200);
+}
+
+function render(){
+  const done = answers.filter(a=>a!==null).length;
+  const pct = Math.round((done/QUESTIONS.length)*100);
+  pbar.style.width = pct+'%';
+  ptext.textContent = pct+'%';
+  document.getElementById('idx').textContent = (idx+1);
+  document.getElementById('qcount').textContent = QUESTIONS.length;
+  const q = QUESTIONS[idx];
+  document.getElementById('qtext').textContent = q.q;
+  const optsDiv = document.getElementById('opts');
+  optsDiv.innerHTML = '';
+  const multi = q.ans.length>1;
+  document.getElementById('multiHint').textContent = multi ? '(Multiple answers)' : '';
+  const prevSel = answers[idx] || [];
+  const isLocked = checked[idx];
+
+  q.opts.forEach((opt,i) => {
+    const label = document.createElement('label');
+    label.className = 'opt';
+    const input = document.createElement('input');
+    input.type = multi ? 'checkbox' : 'radio';
+    input.name = 'q'+idx;
+    input.value = i;
+    if(prevSel.includes(i)) input.checked = true;
+    if(isLocked) input.disabled = true;
+    input.addEventListener('change', () => {
+      if(multi){
+        const boxes = [...optsDiv.querySelectorAll('input')];
+        answers[idx] = boxes.filter(b=>b.checked).map(b=>parseInt(b.value));
+      } else {
+        answers[idx] = [i];
+      }
+      document.getElementById('check').disabled = isLocked || (answers[idx]===null || answers[idx].length===0);
+    });
+    const span = document.createElement('span');
+    span.textContent = opt;
+    label.appendChild(input);
+    label.appendChild(span);
+    optsDiv.appendChild(label);
+  });
+
+  document.getElementById('prev').disabled = idx===0;
+  document.getElementById('check').disabled = isLocked || (answers[idx]===null || answers[idx].length===0);
+}
+
+function checkCurrent(){
+  const q = QUESTIONS[idx];
+  const sel = (answers[idx]||[]).slice().sort((a,b)=>a-b);
+  if(sel.length===0) return;
+  const correct = q.ans.slice().sort((a,b)=>a-b);
+  const optsDiv = document.getElementById('opts');
+  [...optsDiv.querySelectorAll('label.opt')].forEach((lab,i)=>{
+    lab.classList.remove('ok','bad');
+    if(correct.includes(i)) lab.classList.add('ok');
+    if(sel.includes(i) && !correct.includes(i)) lab.classList.add('bad');
+    lab.querySelector('input').disabled = true;
+  });
+  checked[idx] = true;
+  document.getElementById('check').disabled = true;
+}
+
+function finish(){
+  let correctN=0;
+  QUESTIONS.forEach((q,i)=>{
+    const sel = (answers[i]||[]).slice().sort((a,b)=>a-b);
+    const ok = JSON.stringify(sel)===JSON.stringify(q.ans.slice().sort((a,b)=>a-b));
+    if(ok) correctN++;
+  });
+  document.getElementById('correctN').textContent = correctN;
+  document.getElementById('totalN').textContent = QUESTIONS.length;
+  document.getElementById('pct').textContent = Math.round(100*correctN/QUESTIONS.length)+'%';
+  const review = document.getElementById('review');
+  review.innerHTML='';
+  QUESTIONS.forEach((q,i)=>{
+    const sel = (answers[i]||[]);
+    const box = document.createElement('div');
+    box.className='review-item';
+    const ok = JSON.stringify(sel.slice().sort())===JSON.stringify(q.ans.slice().sort());
+    const title = document.createElement('div');
+    title.innerHTML = `<b>${i+1}.</b> ${q.q}`;
+    if(ok) box.classList.add('ok'); else box.classList.add('bad');
+    box.appendChild(title);
+    const ul = document.createElement('div');
+    q.opts.forEach((o,ii)=>{
+      const mark = q.ans.includes(ii) ? ' ✓' : '';
+      const chosen = sel.includes(ii) ? ' (your choice)' : '';
+      const p = document.createElement('div');
+      p.textContent = `• ${o}${mark}${chosen}`;
+      ul.appendChild(p);
+    });
+    box.appendChild(ul);
+    review.appendChild(box);
+  });
+  document.getElementById('screen-quiz').classList.add('hidden');
+  document.getElementById('screen-finish').classList.remove('hidden');
+}
+
+document.getElementById('start').onclick = ()=>{
+  startTimer(8);
+  document.getElementById('screen-setup').classList.add('hidden');
+  document.getElementById('screen-quiz').classList.remove('hidden');
+  render();
+};
+document.getElementById('prev').onclick = ()=>{ idx=Math.max(0,idx-1); render();};
+document.getElementById('next').onclick = ()=>{ idx=Math.min(QUESTIONS.length-1,idx+1); render();};
+document.getElementById('skip').onclick = ()=>{ answers[idx]=answers[idx]||[]; idx=Math.min(QUESTIONS.length-1,idx+1); render();};
+document.getElementById('check').onclick = checkCurrent;
+document.getElementById('finish').onclick = finish;
+document.getElementById('restart').onclick = ()=>{ location.reload(); };
+</script>
+</body>
+</html>
